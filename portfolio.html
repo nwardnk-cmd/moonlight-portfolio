@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Light — Motion Design</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #0E0E0E;
+  --white: #F5F5F2;
+  --gray:  #888;
+  --border: rgba(0,0,0,0.1);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--white); color: var(--black); font-size: 15px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+video, img { display: block; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 48px; height: 64px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: var(--serif); font-size: 1.1rem; cursor: pointer; }
+.nav-links { display: flex; gap: 4px; list-style: none; }
+.nav-links a { padding: 7px 16px; border-radius: 100px; font-size: 0.78rem; color: var(--gray); letter-spacing: 0.04em; transition: all 0.2s; }
+.nav-links a:hover { color: var(--black); background: rgba(0,0,0,0.04); }
+.nav-links a.active { color: var(--black); background: rgba(0,0,0,0.06); border: 1px solid var(--border); }
+
+/* PAGES */
+.page { display: none; min-height: 100vh; padding-top: 64px; }
+.page.active { display: block; animation: fadeUp 0.4s ease forwards; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── ABOUT ── */
+.about-hero { padding: 80px 48px 64px; border-bottom: 1px solid var(--border); }
+.about-eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 24px; }
+.about-name { font-family: var(--serif); font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; }
+.about-name em { font-style: italic; }
+
+.about-bio-section { padding: 56px 48px; border-bottom: 1px solid var(--border); max-width: 780px; }
+.about-bio-lead { font-family: var(--sans); font-size: 1rem; font-weight: 700; line-height: 1.65; color: var(--black); margin-bottom: 24px; }
+.about-bio-section p { font-size: 0.92rem; color: var(--gray); line-height: 1.85; margin-bottom: 16px; }
+.about-bio-section p:last-child { margin-bottom: 0; }
+
+.what-i-do { padding: 56px 48px; border-bottom: 1px solid var(--border); }
+.section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 36px; }
+.skills-list { list-style: none; }
+.skills-list li { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--border); font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.7rem); transition: padding-left 0.2s; cursor: default; }
+.skills-list li:hover { padding-left: 10px; }
+.skills-list li span { font-family: var(--sans); font-size: 0.7rem; color: var(--gray); letter-spacing: 0.12em; text-transform: uppercase; }
+
+.stats-strip { display: flex; border-bottom: 1px solid var(--border); }
+.stat { flex: 1; padding: 44px 48px; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: none; }
+.stat-n { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; line-height: 1; margin-bottom: 6px; }
+.stat-l { font-size: 0.75rem; color: var(--gray); letter-spacing: 0.08em; }
+
+/* ── WORK ── */
+.work-top { padding: 72px 48px 52px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.work-title { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 400; line-height: 1.05; }
+.work-title em { font-style: italic; }
+.work-sub { max-width: 320px; font-size: 0.82rem; color: var(--gray); line-height: 1.75; text-align: right; }
+
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+.v-card { background: var(--white); overflow: hidden; }
+.v-card.wide { grid-column: span 2; }
+.v-media { width: 100%; aspect-ratio: 16/9; background: #E8E5DF; overflow: hidden; position: relative; }
+.v-card.wide .v-media { aspect-ratio: 21/9; }
+.v-media video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.v-card:hover .v-media video { transform: scale(1.02); }
+.v-footer { padding: 18px 24px; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); }
+.v-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; }
+.v-tag { font-size: 0.68rem; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; }
+
+.marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); padding: 17px 0; }
+.marquee-track { display: flex; width: max-content; animation: scroll 26s linear infinite; }
+.marquee-item { padding: 0 40px; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); border-right: 1px solid var(--border); white-space: nowrap; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── CONTACT ── */
+.contact-page { min-height: calc(100vh - 64px); background: var(--black); color: var(--white); display: flex; flex-direction: column; }
+.contact-top { padding: 88px 48px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.contact-eyebrow { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 40px; }
+.contact-heading { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 5.5rem); font-weight: 400; line-height: 1.1; max-width: 640px; margin-bottom: 64px; }
+.contact-heading em { font-style: italic; color: rgba(255,255,255,0.35); }
+.contact-rows { display: flex; flex-direction: column; max-width: 560px; }
+.c-row { display: flex; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: padding-left 0.2s; }
+.c-row:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+.c-row:hover { padding-left: 6px; }
+.c-row:hover .c-arrow { color: var(--white); }
+.c-type { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); min-width: 80px; }
+.c-val { font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 400; flex: 1; }
+.c-arrow { color: rgba(255,255,255,0.25); font-size: 0.9rem; transition: color 0.2s; }
+.contact-bottom { padding: 28px 48px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; }
+.c-foot-brand { font-family: var(--serif); font-size: 1.1rem; color: rgba(255,255,255,0.35); }
+.c-copy { font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.2); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .about-hero, .about-bio-section, .what-i-do, .work-top, .contact-top, .contact-bottom { padding-left: 20px; padding-right: 20px; }
+  .stat { padding: 32px 20px; }
+  .video-grid { grid-template-columns: 1fr; }
+  .v-card.wide { grid-column: span 1; }
+  .v-card.wide .v-media { aspect-ratio: 16/9; }
+  .work-top { flex-direction: column; align-items: flex-start; }
+  .work-sub { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo" onclick="showPage('about')">Moon Light</span>
+  <ul class="nav-links">
+    <li><a href="#" onclick="return showPage('about')" id="nav-about" class="active">About</a></li>
+    <li><a href="#" onclick="return showPage('work')"  id="nav-work">Work</a></li>
+    <li><a href="#" onclick="return showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════ PAGE 1 — ABOUT ═══════ -->
+<div class="page active" id="page-about">
+
+  <div class="about-hero">
+    <p class="about-eyebrow">Motion Designer &amp; Visual Artist</p>
+    <h1 class="about-name">Moon<br><em>Light</em></h1>
+  </div>
+
+  <div class="about-bio-section">
+    <p class="about-bio-lead">I'm Nour, a motion designer and visual artist crafting bold, dynamic work that moves people — literally and figuratively.</p>
+    <p>Based in Tokyo, I specialise in motion graphics and animated content for business, agencies, and independent creators. My work blends precision timing with strong visual instinct.</p>
+    <p>I've worked with clients across fashion, tech, and entertainment — from concept to final delivery, always pushing for work that feels alive.</p>
+    <p>When I'm not animating, you'll find me exploring photography, studying cinematography, or hunting for obscure film references.</p>
+  </div>
+
+  <div class="what-i-do">
+    <p class="section-label">What I do</p>
+    <ul class="skills-list">
+      <li><span spellcheck="false">Motion Graphics</span> <span>01</span></li>
+      <li><span spellcheck="false">Commercials</span> <span>02</span></li>
+      <li><span spellcheck="false">3D Animation</span> <span>03</span></li>
+      <li><span spellcheck="false">Title Sequences</span> <span>04</span></li>
+    </ul>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-n">2+</div>
+      <div class="stat-l">Years of experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">11</div>
+      <div class="stat-l">Projects delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">21</div>
+      <div class="stat-l">Happy clients</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════ PAGE 2 — WORK ═══════ -->
+<div class="page" id="page-work">
+
+  <div class="work-top">
+    <h2 class="work-title">Selected<br><em>Work</em></h2>
+    <p class="work-sub">A curated selection of motion design projects — brand films, animated campaigns, and short-form content.</p>
+  </div>
+
+  <div class="video-grid">
+
+    <div class="v-card wide">
+      <div class="v-media">
+        <video controls loop playsinline preload="metadata">
+          <source src="hf_20260623_165522_8b58d3cb-204b-49c1-a670-0927c9f1ea63.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="v-footer">
+        <span class="v-title" spellcheck="false">Motion Reel 01</span>
+        <span class="v-tag" spellcheck="false">Motion Graphics</span>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-media">
+        <video controls loop playsinline preload="metadata">
+          <source src="hf_20260623_173809_763acf98-f9bc-4a9d-821a-54023cfb636c.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="v-footer">
+        <span class="v-title" spellcheck="false">Motion Reel 02</span>
+        <span class="v-tag" spellcheck="false">Brand Film</span>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-media">
+        <video controls loop playsinline preload="metadata">
+          <source src="hf_20260619_143905_fe39765a-aa2c-4fbb-8c71-fb64091dad91.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="v-footer">
+        <span class="v-title" spellcheck="false">Motion Reel 03</span>
+        <span class="v-tag" spellcheck="false">3D Animation</span>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-media">
+        <video controls loop playsinline preload="metadata">
+          <source src="hf_20260619_142505_2a5789b8-f0a4-44c8-960a-59ad580361d4.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="v-footer">
+        <span class="v-title" spellcheck="false">Motion Reel 04</span>
+        <span class="v-tag" spellcheck="false">Commercial</span>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-media">
+        <video controls loop playsinline preload="metadata">
+          <source src="mcp_motion_phone.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="v-footer">
+        <span class="v-title" spellcheck="false">MCP Motion Phone</span>
+        <span class="v-tag" spellcheck="false">Motion</span>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <div class="v-media">
+        <video controls loop playsinline preload="metadata">
+          <source src="Pizza_paper_style_explainer_-_portfolio_-_3mb.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="v-footer">
+        <span class="v-title" spellcheck="false">Pizza Paper Style Explainer</span>
+        <span class="v-tag" spellcheck="false">Explainer</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Moon Light</span>
+      <span class="marquee-item">Motion Design</span>
+      <span class="marquee-item">3D Animation</span>
+      <span class="marquee-item">Brand Films</span>
+      <span class="marquee-item">After Effects</span>
+      <span class="marquee-item">Cinema 4D</span>
+      <span class="marquee-item">Visual Storytelling</span>
+      <span class="marquee-item">Moon Light</span>
+      <span class="marquee-item">Motion Design</span>
+      <span class="marquee-item">3D Animation</span>
+      <span class="marquee-item">Brand Films</span>
+      <span class="marquee-item">After Effects</span>
+      <span class="marquee-item">Cinema 4D</span>
+      <span class="marquee-item">Visual Storytelling</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════ PAGE 3 — CONTACT ═══════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-top">
+      <p class="contact-eyebrow">Get in touch</p>
+      <h2 class="contact-heading">Let's create<br><em>something</em><br>great together.</h2>
+      <div class="contact-rows">
+        <div class="c-row">
+          <span class="c-type">Email</span>
+          <a href="mailto:siragdnk@gmail.com">
+            <span class="c-val" spellcheck="false">siragdnk@gmail.com</span>
+          </a>
+          <span class="c-arrow">↗</span>
+        </div>
+        <div class="c-row">
+          <span class="c-type">Location</span>
+          <span class="c-val" spellcheck="false">Tokyo, Japan</span>
+          <span class="c-arrow"></span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-bottom">
+      <span class="c-foot-brand">Moon Light</span>
+      <span class="c-copy">© 2026 Moon Light. All rights reserved.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  return false;
+}
+</script>
+</body>
+</html>
